@@ -1,0 +1,85 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: hireflow-backend
+  
+  datasource:
+    # Do not set spring.datasource.password; an access token is retrieved automatically.
+    # For system-assigned managed identity only, spring.cloud.azure.credential.client-id can be omitted.
+    # For service principal auth, remove spring.cloud.azure.credential.managed-identity-enabled and set:
+    #   spring.cloud.azure.profile.tenant-id
+    #   spring.cloud.azure.credential.client-id
+    #   spring.cloud.azure.credential.client-secret
+    # For Azure sovereign clouds, set:
+    #   spring.cloud.azure.profile.cloud-type=azure_china|azure_germany|azure_us_government|azure
+    #   spring.datasource.azure.scopes=<cloud-specific scope>
+    #     azure_china: https://ossrdbms-aad.database.chinacloudapi.cn/.default
+    #     azure_germany: https://ossrdbms-aad.database.cloudapi.de/.default
+    #     azure_us_government: https://ossrdbms-aad.database.usgovcloudapi.net/.default
+    #     azure: https://ossrdbms-aad.database.windows.net/.default
+    url: jdbc:postgresql://${POSTGRESQL_SERVER}.postgres.database.azure.com:${POSTGRESQL_PORT}/${POSTGRESQL_DATABASE}?sslmode=require
+    username: ${MANAGED_IDENTITY_NAME}
+    azure:
+      passwordless-enabled: true
+    driver-class-name: org.postgresql.Driver
+
+  cloud:
+    azure:
+      credential:
+        client-id: ${MANAGED_IDENTITY_CLIENT_ID}
+        managed-identity-enabled: true
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    out-of-order: false
+  
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: hireflow-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+# Custom application properties
+app:
+  jwt:
+    secret: ${JWT_SECRET:407f3f6c8d8b13998f44d852a4cf5a065f4bb59e5e7834a36fcd7c64a387532d8478ff06c9a295db2c7921a2cb5cf06f890cf256086c268ebcb85923985d263a} # 512-bit HMAC key
+    access-token-expiration-ms: 900000 # 15 minutes (900,000 ms)
+    refresh-token-expiration-ms: 604800000 # 7 days (604,800,000 ms)
+  ai-service:
+    url: ${AI_SERVICE_URL:http://localhost:8000}
+
+# Observability endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus, metrics
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true

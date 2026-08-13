@@ -1,0 +1,32 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Java / Maven
+**/target/
+**/.classpath
+**/.project
+**/.settings/
+**/.factorypath
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python / FastAPI
+ai-service/.venv/
+ai-service/__pycache__/
+ai-service/**/*.pyc
+
+# Logs / temp
+*.log
+*.tmp
+
+# Env files
+.env
+.env.*

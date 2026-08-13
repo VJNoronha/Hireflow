@@ -1,0 +1,134 @@
+{
+  "tasks": [
+    {
+      "id": "001-transform-secure-postgresql-managed-identity",
+      "type": "transform",
+      "description": "Secure Azure Database for PostgreSQL with Managed Identity",
+      "requirements": "Address issue 'PostgreSQL database found' by migrating database access to Azure Database for PostgreSQL with managed identity-based access patterns.",
+      "environmentConfiguration": null,
+      "kbId": "mi-postgresql",
+      "skills": [
+        {
+          "name": "migration-postgresql-managed-identity",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "002-transform-plaintext-credentials-keyvault",
+      "type": "transform",
+      "description": "Migrate from Plaintext Credentials to Azure Key Vault",
+      "requirements": "Address issue 'Password found in configuration file' by moving secrets from plaintext configuration to Azure Key Vault-backed secret retrieval.",
+      "environmentConfiguration": null,
+      "kbId": "plaintext-credential-to-azure-keyvault",
+      "skills": [
+        {
+          "name": "migration-plaintext-credentials-keyvault",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "003-transform-kafka-to-eventhubs",
+      "type": "transform",
+      "description": "Migrate from Kafka to Azure Event Hubs for Apache Kafka",
+      "requirements": "Address issue 'Kafka configuration found' by migrating Kafka integration to Azure Event Hubs for Apache Kafka compatibility.",
+      "environmentConfiguration": null,
+      "kbId": "kafka-to-eventhubs",
+      "skills": [
+        {
+          "name": "migration-kafka-eventhubs",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "004-transform-check-hardcoded-urls",
+      "type": "transform",
+      "description": "Check hardcoded URLs",
+      "requirements": "Address issue 'Avoid using hardcoded URLs (HTTP protocol) in source code' by identifying and remediating hardcoded URL usage.",
+      "environmentConfiguration": null,
+      "skills": [
+        {
+          "name": "remote-communication-hardcoded-url-review",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "005-transform-use-secure-protocols",
+      "type": "transform",
+      "description": "Use Secure Protocols",
+      "requirements": "Address issue 'Use of unsecured network protocols or URI libraries' by replacing insecure protocol usage and libraries with secure alternatives.",
+      "environmentConfiguration": null,
+      "skills": [
+        {
+          "name": "remote-communication-secure-protocols",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "006-transform-localhost-resource-migration",
+      "type": "transform",
+      "description": "Migrate the Local Resource to Azure",
+      "requirements": "Address issue 'Localhost Usage' by replacing localhost-coupled dependencies with Azure-hosted resources and environment-driven endpoints.",
+      "environmentConfiguration": null,
+      "skills": [
+        {
+          "name": "local-resource-access-migration",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "007-upgrade-java-version",
+      "type": "upgrade",
+      "description": "Upgrade Java Version",
+      "requirements": "Address issue 'Java Version is not the latest LTS' by upgrading to the latest LTS Java target supported by project dependencies.",
+      "environmentConfiguration": null,
+      "kbId": "java-version-upgrade",
+      "skills": [
+        {
+          "name": "java-version-upgrade",
+          "location": "builtin"
+        }
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    }
+  ],
+  "metadata": {
+    "language": "java",
+    "planName": "selected-categories-report-20260813201219",
+    "projectName": "HireFlow",
+    "createdAt": "2026-08-13T20:20:00Z",
+    "version": "1.0"
+  }
+}
